@@ -1,0 +1,86 @@
+name: Evermaze CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    name: Campaign validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/campaign/validate_campaign.py
+      - run: python3 tools/release/check_release.py
+
+  macos-tests:
+    name: macOS arm64 tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Cache Axmol
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/com.mz3games.evermaze/Axmol
+          key: axmol-macos-2.11.4
+      - name: Provision Axmol
+        shell: bash
+        run: |
+          engine_root="$(pwsh -NoProfile -File script/bootstrap_axmol.ps1 -Setup -Platform mac | tail -1)"
+          echo "AX_ROOT=$engine_root" >> "$GITHUB_ENV"
+      - run: ./script/build_and_run.sh --verify
+
+  ios-simulator:
+    name: iOS 15+ simulator compile
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Cache Axmol
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/com.mz3games.evermaze/Axmol
+          key: axmol-macos-2.11.4
+      - name: Provision Axmol
+        shell: bash
+        run: |
+          engine_root="$(pwsh -NoProfile -File script/bootstrap_axmol.ps1 -Setup -Platform ios | tail -1)"
+          echo "AX_ROOT=$engine_root" >> "$GITHUB_ENV"
+      - run: ./script/build_ios.sh
+
+  android-arm64:
+    name: Android API 36 arm64 AAB
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Install Android toolchain
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
+      - name: Cache Axmol
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/evermaze/axmol
+          key: axmol-linux-2.11.4
+      - name: Provision Axmol
+        shell: bash
+        run: |
+          engine_root="$(pwsh -NoProfile -File script/bootstrap_axmol.ps1 -Setup -Platform android | tail -1)"
+          echo "AX_ROOT=$engine_root" >> "$GITHUB_ENV"
+      - run: ./script/build_android.sh --release --aab
+      - name: Verify release bundle
+        shell: bash
+        run: |
+          bundle="$(find proj.android/app/build/outputs/bundle -name '*.aab' -print -quit)"
+          ./script/verify_android_bundle.sh "$bundle"

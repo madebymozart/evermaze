@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": 1,
+  "mode": "escape",
+  "chapterCount": 13,
+  "levels": [
+    {
+      "id": "escape-01",
+      "chapter": 1,
+      "order": 1,
+      "mapPath": "campaign/maps/escape/escape-01.json",
+      "sourceTmx": "CampaignSource/escape/escape-01.tmx",
+      "playerSpawn": {
+        "x": 0,
+        "y": 14
+      },
+      "exit": {
+        "x": 14,
+        "y": 1
+      },
+      "llurkerSpawns": [],
+      "shortestPath": 27,
+      "twoStarMs": 12000,
+      "threeStarMs": 8000
+    },
+    {
+      "id": "escape-02",
+      "chapter": 1,
+      "order": 2,
+      "mapPath": "campaign/maps/escape/escape-02.json",
+      "sourceTmx": "CampaignSource/escape/escape-02.tmx",
+      "playerSpawn": {
+        "x": 0,
+        "y": 11
+      },
+      "exit": {
+        "x": 0,
+        "y": 2
+      },
+      "llurkerSpawns": [
+        {
+          "x": 2,
+          "y": 14
+        }
+      ],
+      "shortestPath": 35,
+      "twoStarMs": 15000,
+      "threeStarMs": 10000
+    },
+    {
+      "id": "escape-03",
+      "chapter": 1,
+      "order": 3,
+      "mapPath": "campaign/maps/escape/escape-03.json",
+      "sourceTmx": "CampaignSource/escape/escape-03.tmx",
+      "playerSpawn": {
+        "x": 14,
+        "y": 13
+      },
+      "exit": {
+        "x": 1,
+        "y": 0
+      },
+      "llurkerSpawns": [
+        {
+          "x": 6,
+          "y": 14
+        }
+      ],
+      "shortestPath": 26,
+      "twoStarMs": 12000,
+      "threeStarMs": 8000
+    },
+    {
+      "id": "escape-04",
+      "chapter": 2,
+      "order": 4,
+      "mapPath": "campaign/maps/escape/escape-04.json",
+      "sourceTmx": "CampaignSource/escape/escape-04.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 16
+      },
+      "exit": {
+        "x": 14,
+        "y": 0
+      },
+      "llurkerSpawns": [
+        {
+          "x": 6,
+          "y": 16
+        }
+      ],
+      "shortestPath": 31,
+      "twoStarMs": 14000,
+      "threeStarMs": 9000
+    },
+    {
+      "id": "escape-05",
+      "chapter": 2,
+      "order": 5,
+      "mapPath": "campaign/maps/escape/escape-05.json",
+      "sourceTmx": "CampaignSource/escape/escape-05.tmx",
+      "playerSpawn": {
+        "x": 16,
+        "y": 15
+      },
+      "exit": {
+        "x": 2,
+        "y": 0
+      },
+      "llurkerSpawns": [
+        {
+          "x": 0,
+          "y": 14
+        }
+      ],
+      "shortestPath": 33,
+      "twoStarMs": 14000,
+      "threeStarMs": 9000
+    },
+    {
+      "id": "escape-06",
+      "chapter": 2,
+      "order": 6,
+      "mapPath": "campaign/maps/escape/escape-06.json",
+      "sourceTmx": "CampaignSource/escape/escape-06.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 16
+      },
+      "exit": {
+        "x": 16,
+        "y": 4
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "shortestPath": 27,
+      "twoStarMs": 12000,
+      "threeStarMs": 8000
+    },
+    {
+      "id": "escape-07",
+      "chapter": 3,
+      "order": 7,
+      "mapPath": "campaign/maps/escape/escape-07.json",
+      "sourceTmx": "CampaignSource/escape/escape-07.tmx",
+      "playerSpawn": {
+        "x": 17,
+        "y": 11
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 17
+        }
+      ],
+      "shortestPath": 32,
+      "twoStarMs": 14000,
+      "threeStarMs": 9000
+    },
+    {
+      "id": "escape-08",
+      "chapter": 3,
+      "order": 8,
+      "mapPath": "campaign/maps/escape/escape-08.json",
+      "sourceTmx": "CampaignSource/escape/escape-08.tmx",
+      "playerSpawn": {
+        "x": 7,
+        "y": 17
+      },
+      "exit": {
+        "x": 17,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "shortestPath": 42,
+      "twoStarMs": 17000,
+      "threeStarMs": 11000
+    },
+    {
+      "id": "escape-09",
+      "chapter": 3,
+      "order": 9,
+      "mapPath": "campaign/maps/escape/escape-09.json",
+      "sourceTmx": "CampaignSource/escape/escape-09.tmx",
+      "playerSpawn": {
+        "x": 5,
+        "y": 17
+      },
+      "exit": {
+        "x": 17,
+        "y": 7
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 17
+        }
+      ],
+      "shortestPath": 36,
+      "twoStarMs": 15000,
+      "threeStarMs": 10000
+    },
+    {
+      "id": "escape-10",
+      "chapter": 4,
+      "order": 10,
+      "mapPath": "campaign/maps/escape/escape-10.json",
+      "sourceTmx": "CampaignSource/escape/escape-10.tmx",
+      "playerSpawn": {
+        "x": 19,
+        "y": 19
+      },
+      "exit": {
+        "x": 1,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 17,
+          "y": 3
+        }
+      ],
+      "shortestPath": 38,
+      "twoStarMs": 15000,
+      "threeStarMs": 10000
+    },
+    {
+      "id": "escape-11",
+      "chapter": 4,
+      "order": 11,
+      "mapPath": "campaign/maps/escape/escape-11.json",
+      "sourceTmx": "CampaignSource/escape/escape-11.tmx",
+      "playerSpawn": {
+        "x": 3,
+        "y": 19
+      },
+      "exit": {
+        "x": 17,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "shortestPath": 46,
+      "twoStarMs": 18000,
+      "threeStarMs": 12000
+    },
+    {
+      "id": "escape-12",
+      "chapter": 4,
+      "order": 12,
+      "mapPath": "campaign/maps/escape/escape-12.json",
+      "sourceTmx": "CampaignSource/escape/escape-12.tmx",
+      "playerSpawn": {
+        "x": 19,
+        "y": 15
+      },
+      "exit": {
+        "x": 1,
+        "y": 7
+      },
+      "llurkerSpawns": [
+        {
+          "x": 19,
+          "y": 1
+        }
+      ],
+      "shortestPath": 52,
+      "twoStarMs": 20000,
+      "threeStarMs": 13000
+    },
+    {
+      "id": "escape-13",
+      "chapter": 5,
+      "order": 13,
+      "mapPath": "campaign/maps/escape/escape-13.json",
+      "sourceTmx": "CampaignSource/escape/escape-13.tmx",
+      "playerSpawn": {
+        "x": 21,
+        "y": 17
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 21
+        }
+      ],
+      "shortestPath": 46,
+      "twoStarMs": 18000,
+      "threeStarMs": 12000
+    },
+    {
+      "id": "escape-14",
+      "chapter": 5,
+      "order": 14,
+      "mapPath": "campaign/maps/escape/escape-14.json",
+      "sourceTmx": "CampaignSource/escape/escape-14.tmx",
+      "playerSpawn": {
+        "x": 21,
+        "y": 21
+      },
+      "exit": {
+        "x": 7,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 9,
+          "y": 17
+        }
+      ],
+      "shortestPath": 38,
+      "twoStarMs": 15000,
+      "threeStarMs": 10000
+    },
+    {
+      "id": "escape-15",
+      "chapter": 5,
+      "order": 15,
+      "mapPath": "campaign/maps/escape/escape-15.json",
+      "sourceTmx": "CampaignSource/escape/escape-15.tmx",
+      "playerSpawn": {
+        "x": 19,
+        "y": 19
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 21,
+          "y": 7
+        }
+      ],
+      "shortestPath": 50,
+      "twoStarMs": 20000,
+      "threeStarMs": 13000
+    },
+    {
+      "id": "escape-16",
+      "chapter": 6,
+      "order": 16,
+      "mapPath": "campaign/maps/escape/escape-16.json",
+      "sourceTmx": "CampaignSource/escape/escape-16.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 23
+      },
+      "exit": {
+        "x": 23,
+        "y": 6
+      },
+      "llurkerSpawns": [
+        {
+          "x": 21,
+          "y": 21
+        },
+        {
+          "x": 19,
+          "y": 17
+        }
+      ],
+      "shortestPath": 53,
+      "twoStarMs": 21000,
+      "threeStarMs": 14000
+    },
+    {
+      "id": "escape-17",
+      "chapter": 6,
+      "order": 17,
+      "mapPath": "campaign/maps/escape/escape-17.json",
+      "sourceTmx": "CampaignSource/escape/escape-17.tmx",
+      "playerSpawn": {
+        "x": 23,
+        "y": 23
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 23,
+          "y": 9
+        },
+        {
+          "x": 21,
+          "y": 3
+        }
+      ],
+      "shortestPath": 56,
+      "twoStarMs": 21000,
+      "threeStarMs": 14000
+    },
+    {
+      "id": "escape-18",
+      "chapter": 6,
+      "order": 18,
+      "mapPath": "campaign/maps/escape/escape-18.json",
+      "sourceTmx": "CampaignSource/escape/escape-18.tmx",
+      "playerSpawn": {
+        "x": 23,
+        "y": 19
+      },
+      "exit": {
+        "x": 5,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 19,
+          "y": 11
+        },
+        {
+          "x": 5,
+          "y": 21
+        }
+      ],
+      "shortestPath": 50,
+      "twoStarMs": 20000,
+      "threeStarMs": 13000
+    },
+    {
+      "id": "escape-19",
+      "chapter": 7,
+      "order": 19,
+      "mapPath": "campaign/maps/escape/escape-19.json",
+      "sourceTmx": "CampaignSource/escape/escape-19.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 15
+      },
+      "exit": {
+        "x": 3,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 25,
+          "y": 25
+        },
+        {
+          "x": 19,
+          "y": 25
+        }
+      ],
+      "shortestPath": 60,
+      "twoStarMs": 23000,
+      "threeStarMs": 15000
+    },
+    {
+      "id": "escape-20",
+      "chapter": 7,
+      "order": 20,
+      "mapPath": "campaign/maps/escape/escape-20.json",
+      "sourceTmx": "CampaignSource/escape/escape-20.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 19
+      },
+      "exit": {
+        "x": 19,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 5,
+          "y": 21
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "shortestPath": 62,
+      "twoStarMs": 24000,
+      "threeStarMs": 16000
+    },
+    {
+      "id": "escape-21",
+      "chapter": 7,
+      "order": 21,
+      "mapPath": "campaign/maps/escape/escape-21.json",
+      "sourceTmx": "CampaignSource/escape/escape-21.tmx",
+      "playerSpawn": {
+        "x": 23,
+        "y": 23
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 3,
+          "y": 25
+        },
+        {
+          "x": 7,
+          "y": 23
+        }
+      ],
+      "shortestPath": 56,
+      "twoStarMs": 21000,
+      "threeStarMs": 14000
+    },
+    {
+      "id": "escape-22",
+      "chapter": 8,
+      "order": 22,
+      "mapPath": "campaign/maps/escape/escape-22.json",
+      "sourceTmx": "CampaignSource/escape/escape-22.tmx",
+      "playerSpawn": {
+        "x": 5,
+        "y": 27
+      },
+      "exit": {
+        "x": 19,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 11
+        }
+      ],
+      "shortestPath": 54,
+      "twoStarMs": 21000,
+      "threeStarMs": 14000
+    },
+    {
+      "id": "escape-23",
+      "chapter": 8,
+      "order": 23,
+      "mapPath": "campaign/maps/escape/escape-23.json",
+      "sourceTmx": "CampaignSource/escape/escape-23.tmx",
+      "playerSpawn": {
+        "x": 9,
+        "y": 25
+      },
+      "exit": {
+        "x": 27,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 23
+        }
+      ],
+      "shortestPath": 60,
+      "twoStarMs": 23000,
+      "threeStarMs": 15000
+    },
+    {
+      "id": "escape-24",
+      "chapter": 8,
+      "order": 24,
+      "mapPath": "campaign/maps/escape/escape-24.json",
+      "sourceTmx": "CampaignSource/escape/escape-24.tmx",
+      "playerSpawn": {
+        "x": 3,
+        "y": 27
+      },
+      "exit": {
+        "x": 27,
+        "y": 15
+      },
+      "llurkerSpawns": [
+        {
+          "x": 9,
+          "y": 27
+        },
+        {
+          "x": 15,
+          "y": 25
+        }
+      ],
+      "shortestPath": 68,
+      "twoStarMs": 26000,
+      "threeStarMs": 17000
+    },
+    {
+      "id": "escape-25",
+      "chapter": 9,
+      "order": 25,
+      "mapPath": "campaign/maps/escape/escape-25.json",
+      "sourceTmx": "CampaignSource/escape/escape-25.tmx",
+      "playerSpawn": {
+        "x": 29,
+        "y": 25
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 29,
+          "y": 1
+        },
+        {
+          "x": 27,
+          "y": 23
+        }
+      ],
+      "shortestPath": 68,
+      "twoStarMs": 26000,
+      "threeStarMs": 17000
+    },
+    {
+      "id": "escape-26",
+      "chapter": 9,
+      "order": 26,
+      "mapPath": "campaign/maps/escape/escape-26.json",
+      "sourceTmx": "CampaignSource/escape/escape-26.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 23
+      },
+      "exit": {
+        "x": 29,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 29,
+          "y": 27
+        }
+      ],
+      "shortestPath": 80,
+      "twoStarMs": 30000,
+      "threeStarMs": 20000
+    },
+    {
+      "id": "escape-27",
+      "chapter": 9,
+      "order": 27,
+      "mapPath": "campaign/maps/escape/escape-27.json",
+      "sourceTmx": "CampaignSource/escape/escape-27.tmx",
+      "playerSpawn": {
+        "x": 7,
+        "y": 21
+      },
+      "exit": {
+        "x": 29,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 19,
+          "y": 27
+        },
+        {
+          "x": 21,
+          "y": 25
+        }
+      ],
+      "shortestPath": 66,
+      "twoStarMs": 26000,
+      "threeStarMs": 17000
+    },
+    {
+      "id": "escape-28",
+      "chapter": 10,
+      "order": 28,
+      "mapPath": "campaign/maps/escape/escape-28.json",
+      "sourceTmx": "CampaignSource/escape/escape-28.tmx",
+      "playerSpawn": {
+        "x": 3,
+        "y": 25
+      },
+      "exit": {
+        "x": 29,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 25,
+          "y": 29
+        },
+        {
+          "x": 29,
+          "y": 29
+        },
+        {
+          "x": 21,
+          "y": 27
+        }
+      ],
+      "shortestPath": 82,
+      "twoStarMs": 32000,
+      "threeStarMs": 21000
+    },
+    {
+      "id": "escape-29",
+      "chapter": 10,
+      "order": 29,
+      "mapPath": "campaign/maps/escape/escape-29.json",
+      "sourceTmx": "CampaignSource/escape/escape-29.tmx",
+      "playerSpawn": {
+        "x": 29,
+        "y": 29
+      },
+      "exit": {
+        "x": 7,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 23,
+          "y": 29
+        },
+        {
+          "x": 15,
+          "y": 31
+        },
+        {
+          "x": 27,
+          "y": 3
+        }
+      ],
+      "shortestPath": 60,
+      "twoStarMs": 23000,
+      "threeStarMs": 15000
+    },
+    {
+      "id": "escape-30",
+      "chapter": 10,
+      "order": 30,
+      "mapPath": "campaign/maps/escape/escape-30.json",
+      "sourceTmx": "CampaignSource/escape/escape-30.tmx",
+      "playerSpawn": {
+        "x": 31,
+        "y": 23
+      },
+      "exit": {
+        "x": 1,
+        "y": 11
+      },
+      "llurkerSpawns": [
+        {
+          "x": 31,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 29
+        },
+        {
+          "x": 27,
+          "y": 29
+        }
+      ],
+      "shortestPath": 68,
+      "twoStarMs": 26000,
+      "threeStarMs": 17000
+    },
+    {
+      "id": "escape-31",
+      "chapter": 11,
+      "order": 31,
+      "mapPath": "campaign/maps/escape/escape-31.json",
+      "sourceTmx": "CampaignSource/escape/escape-31.tmx",
+      "playerSpawn": {
+        "x": 5,
+        "y": 31
+      },
+      "exit": {
+        "x": 33,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 9
+        }
+      ],
+      "shortestPath": 78,
+      "twoStarMs": 30000,
+      "threeStarMs": 20000
+    },
+    {
+      "id": "escape-32",
+      "chapter": 11,
+      "order": 32,
+      "mapPath": "campaign/maps/escape/escape-32.json",
+      "sourceTmx": "CampaignSource/escape/escape-32.tmx",
+      "playerSpawn": {
+        "x": 33,
+        "y": 25
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 31,
+          "y": 21
+        },
+        {
+          "x": 21,
+          "y": 5
+        },
+        {
+          "x": 33,
+          "y": 5
+        }
+      ],
+      "shortestPath": 84,
+      "twoStarMs": 32000,
+      "threeStarMs": 21000
+    },
+    {
+      "id": "escape-33",
+      "chapter": 11,
+      "order": 33,
+      "mapPath": "campaign/maps/escape/escape-33.json",
+      "sourceTmx": "CampaignSource/escape/escape-33.tmx",
+      "playerSpawn": {
+        "x": 11,
+        "y": 29
+      },
+      "exit": {
+        "x": 29,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 30,
+          "y": 32
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 13
+        }
+      ],
+      "shortestPath": 60,
+      "twoStarMs": 23000,
+      "threeStarMs": 15000
+    },
+    {
+      "id": "escape-34",
+      "chapter": 12,
+      "order": 34,
+      "mapPath": "campaign/maps/escape/escape-34.json",
+      "sourceTmx": "CampaignSource/escape/escape-34.tmx",
+      "playerSpawn": {
+        "x": 3,
+        "y": 33
+      },
+      "exit": {
+        "x": 35,
+        "y": 9
+      },
+      "llurkerSpawns": [
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "shortestPath": 78,
+      "twoStarMs": 30000,
+      "threeStarMs": 20000
+    },
+    {
+      "id": "escape-35",
+      "chapter": 12,
+      "order": 35,
+      "mapPath": "campaign/maps/escape/escape-35.json",
+      "sourceTmx": "CampaignSource/escape/escape-35.tmx",
+      "playerSpawn": {
+        "x": 5,
+        "y": 35
+      },
+      "exit": {
+        "x": 31,
+        "y": 3
+      },
+      "llurkerSpawns": [
+        {
+          "x": 35,
+          "y": 35
+        },
+        {
+          "x": 23,
+          "y": 33
+        },
+        {
+          "x": 31,
+          "y": 29
+        }
+      ],
+      "shortestPath": 74,
+      "twoStarMs": 29000,
+      "threeStarMs": 19000
+    },
+    {
+      "id": "escape-36",
+      "chapter": 12,
+      "order": 36,
+      "mapPath": "campaign/maps/escape/escape-36.json",
+      "sourceTmx": "CampaignSource/escape/escape-36.tmx",
+      "playerSpawn": {
+        "x": 1,
+        "y": 35
+      },
+      "exit": {
+        "x": 33,
+        "y": 7
+      },
+      "llurkerSpawns": [
+        {
+          "x": 35,
+          "y": 31
+        },
+        {
+          "x": 15,
+          "y": 35
+        },
+        {
+          "x": 29,
+          "y": 35
+        }
+      ],
+      "shortestPath": 74,
+      "twoStarMs": 29000,
+      "threeStarMs": 19000
+    },
+    {
+      "id": "escape-37",
+      "chapter": 13,
+      "order": 37,
+      "mapPath": "campaign/maps/escape/escape-37.json",
+      "sourceTmx": "CampaignSource/escape/escape-37.tmx",
+      "playerSpawn": {
+        "x": 3,
+        "y": 25
+      },
+      "exit": {
+        "x": 33,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 31,
+          "y": 37
+        },
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "shortestPath": 76,
+      "twoStarMs": 29000,
+      "threeStarMs": 19000
+    },
+    {
+      "id": "escape-38",
+      "chapter": 13,
+      "order": 38,
+      "mapPath": "campaign/maps/escape/escape-38.json",
+      "sourceTmx": "CampaignSource/escape/escape-38.tmx",
+      "playerSpawn": {
+        "x": 11,
+        "y": 37
+      },
+      "exit": {
+        "x": 35,
+        "y": 5
+      },
+      "llurkerSpawns": [
+        {
+          "x": 19,
+          "y": 27
+        },
+        {
+          "x": 23,
+          "y": 25
+        },
+        {
+          "x": 19,
+          "y": 33
+        }
+      ],
+      "shortestPath": 94,
+      "twoStarMs": 36000,
+      "threeStarMs": 24000
+    },
+    {
+      "id": "escape-39",
+      "chapter": 13,
+      "order": 39,
+      "mapPath": "campaign/maps/escape/escape-39.json",
+      "sourceTmx": "CampaignSource/escape/escape-39.tmx",
+      "playerSpawn": {
+        "x": 35,
+        "y": 35
+      },
+      "exit": {
+        "x": 1,
+        "y": 1
+      },
+      "llurkerSpawns": [
+        {
+          "x": 23,
+          "y": 35
+        },
+        {
+          "x": 37,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 37
+        }
+      ],
+      "shortestPath": 76,
+      "twoStarMs": 29000,
+      "threeStarMs": 19000
+    }
+  ]
+}

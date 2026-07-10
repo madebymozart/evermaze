@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "escape-01",
+  "sourceSha256": "f17faa219f5e3b218bbc151de2eee57e2aa619d36fb11346978b0d484d32d33d",
+  "width": 15,
+  "height": 15,
+  "rows": [
+    "040006ec0000000",
+    "6fac07bbaeaeaa8",
+    "7d0505000505000",
+    "7fafabac03ebac0",
+    "7d050005005007c",
+    "3bad06afaebeafd",
+    "0007ad050505079",
+    "06ad0507ad03ad0",
+    "2d0505050500050",
+    "07afafed07aeaf8",
+    "2d0507fd0505050",
+    "07afabfbad07abc",
+    "0505005007ed005",
+    "07efaebaeffbaa9",
+    "2bb901003b90000"
+  ]
+}

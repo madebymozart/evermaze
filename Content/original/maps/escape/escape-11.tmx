@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.0" tiledversion="1.0.3" orientation="orthogonal" renderorder="right-down" width="21" height="21" tilewidth="108" tileheight="108" nextobjectid="4">
+ <properties>
+  <property name="evermaze.id" value="escape-11" />
+  <property name="evermaze.chapter" value="4" type="int" />
+  <property name="evermaze.order" value="11" type="int" />
+ </properties>
+ <tileset firstgid="1" name="evermaze_Set" tilewidth="108" tileheight="108" tilecount="25" columns="5">
+  <image source="../../xTmx/tilesets/HuU8CDaMcCP5WClY.png" width="540" height="540" />
+ </tileset>
+ <layer name="spawn_layer" width="21" height="21">
+  <data encoding="base64" compression="zlib">
+   eJxjYKANYCXAHywAl7twuX+o+GsUEAcojb/BEv+DxR1DDeDK17jUDTYwWNxFrDuILW+pCQA1XwBW
+  </data>
+ </layer>
+ <layer name="ui_layer" width="21" height="21">
+  <data encoding="base64" compression="zlib">
+   eJy1k+EKgzAMhON+2MnmcBaHe/8XXQs9DNcQW5iFUHPV5ktiRK5Zc7IhWSj+t/gD6fcTHb5eN9p7dX3+KvtU4o2GHpPtlAfeexh3cnxL733/XeJG2sGR67XIUS/kw7Ya9/fW0+PEM3gXFTsq3ol05hyPK12Oltp55x+p/zvNrBktfXNintWvp++BfPQRcwKOSep8Wvve+z9YfUf8VflW3wN9x3l58a2z1jy4npjfPNfcX83Nc26xeLye5uXO9WLf4tbz49XsH/MOnif5MLCBZ5aaNdsu160fbisFBA==
+  </data>
+ </layer>
+ <objectgroup name="evermaze_annotations" visible="0">
+  <object id="1" name="player" type="player" x="324" y="2052" width="108" height="108" />
+  <object id="2" name="exit" type="exit" x="1836" y="324" width="108" height="108" />
+  <object id="3" name="llurker-1" type="llurker" x="108" y="108" width="108" height="108" />
+ </objectgroup>
+</map>

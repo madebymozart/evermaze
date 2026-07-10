@@ -1,32 +1,55 @@
-import org.gradle.internal.os.OperatingSystem
-
 apply plugin: 'com.android.application'
+apply from: project(':libaxmol').projectDir.toString() + "/../dsl/axmol.gradle"
+
+// Resolve build profiles
+def buildProfiles = AxmolUtils.resolveBuildProfiles(project)
+def signingValue = { String name ->
+    project.findProperty(name) ?: System.getenv(name)
+}
+def releaseKeystore = signingValue('KEY_STORE_FILE')
+def releaseStorePassword = signingValue('KEY_STORE_PASSWORD')
+def releaseKeyAlias = signingValue('KEY_ALIAS')
+def releaseKeyPassword = signingValue('KEY_PASSWORD')
+def releaseSigningConfigured = [
+    releaseKeystore,
+    releaseStorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword,
+].every { it }
+if (releaseKeystore && !releaseSigningConfigured) {
+    throw new GradleException('Android release signing requires all four KEY_* values.')
+}
 
 android {
-    namespace "com.madebymozart.evermaze"
-    compileSdkVersion PROP_TARGET_SDK_VERSION.toInteger()
-    buildToolsVersion PROP_BUILD_TOOLS_VERSION
+    def packageName = 'com.mz3games.evermaze'
+    def cmakeVer = buildProfiles['cmakeVer']
+    def cmakeOptions = Eval.me(buildProfiles['cmakeOptions'])
+    def minSdk = 26
+    def targetSdk = 36
+
+    // Apply build profiles
+    namespace = packageName
+    compileSdk = targetSdk.toInteger()
+    ndkVersion = '29.0.14206865'
 
     defaultConfig {
-        applicationId "com.madebymozart.evermaze"
-        minSdkVersion PROP_MIN_SDK_VERSION
-        targetSdkVersion PROP_TARGET_SDK_VERSION
+        applicationId packageName
+        minSdkVersion minSdk
+        targetSdkVersion targetSdk
         versionCode 1
-        versionName "0.1"
-        multiDexEnabled true
-        ndkVersion "24.0.8215888"
+        versionName "1.0"
 
         externalNativeBuild {
-            ndkBuild {
-                targets 'evermaze'
-                arguments 'NDK_TOOLCHAIN_VERSION=clang'
-                arguments '-j' + Runtime.runtime.availableProcessors()
+            cmake {
+                arguments = []
+                arguments.addAll(cmakeOptions)
+                cppFlags "-frtti -fexceptions -fsigned-char"
             }
         }
 
         ndk {
-            abiFilters = []
-            abiFilters.addAll(PROP_APP_ABI.split(':').collect { it as String })
+            // noinspection ChromeOsAbiSupport
+            abiFilters = __1K_ARCHS.split(':').collect{it as String}
         }
     }
 
@@ -34,12 +57,24 @@ android {
         java.srcDir "src"
         res.srcDir "res"
         manifest.srcFile "AndroidManifest.xml"
-        assets.srcDir "../../Resources"
+        assets.srcDir "build/assets"
     }
 
     externalNativeBuild {
-        ndkBuild {
-            path "jni/Android.mk"
+        cmake {
+            version = cmakeVer
+            path "../../CMakeLists.txt"
+        }
+    }
+
+    signingConfigs {
+       release {
+            if (releaseSigningConfigured) {
+                storeFile file(releaseKeystore)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
         }
     }
 
@@ -47,96 +82,77 @@ android {
         release {
             debuggable false
             jniDebuggable false
-            renderscriptDebuggable false
-            shrinkResources true
             minifyEnabled true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-
-            proguardFiles file('firebase-rules/admob.pro')
-            proguardFiles file('firebase-rules/analytics.pro')
-            proguardFiles file('firebase-rules/app.pro')
-            proguardFiles file('firebase-rules/auth.pro')
-            proguardFiles file('firebase-rules/database.pro')
-            proguardFiles file('firebase-rules/dynamic_links.pro')
-            proguardFiles file('firebase-rules/instance_id.pro')
-            proguardFiles file('firebase-rules/invites.pro')
-            proguardFiles file('firebase-rules/messaging.pro')
-            proguardFiles file('firebase-rules/remote_config.pro')
-            proguardFiles file('firebase-rules/storage.pro')
-
-            // signingConfig signingConfigs.release
-
-            externalNativeBuild {
-                ndkBuild {
-                    arguments 'NDK_DEBUG=0'
-                }
+            proguardFile file(project(':libaxmol').projectDir.toString() + '/proguard-rules.pro')
+            if (releaseSigningConfigured) {
+                signingConfig signingConfigs.release
             }
         }
 
         debug {
             debuggable true
             jniDebuggable true
-            renderscriptDebuggable true
-            minifyEnabled false
+        }
+    }
 
-            externalNativeBuild {
-                ndkBuild {
-                    arguments 'NDK_DEBUG=1'
-                }
-            }
+    aaptOptions {
+       noCompress 'mp3','ogg','wav','mp4','ttf','ttc','otf'
+    }
+
+    buildFeatures {
+        aidl = true
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false
         }
     }
 }
 
-android.applicationVariants.all { variant ->
-    // Run encrypt scripts
-    if (OperatingSystem.current().isWindows()) {
-        exec {
-            executable System.getProperty("user.dir") + "\\..\\xEncrypt\\win.bat"
+android.applicationVariants.configureEach { variant ->
+    def variantName = variant.name.capitalize()
+    tasks.register("copy${variantName}ContentToAssets") {
+        doFirst {
+            delete "${projectDir}/build/assets"
         }
-    } else if (OperatingSystem.current().isMacOsX()) {
-        exec {
-            executable "../../xEncrypt/mac.sh"
-        }
-    } else if (OperatingSystem.current().isLinux()) {
-        exec {
-            executable "../../xEncrypt/linux.sh"
-        }
-    }
-
-    // Delete previous files first
-    delete "${buildDir}/intermediates/assets/${variant.dirName}"
-
-    variant.mergeAssetsProvider.get().doLast {
-        copy {
-            from "${buildDir}/../../../Resources"
-            into "${buildDir}/intermediates/assets/${variant.dirName}"
-            exclude "**/*.gz"
+        doLast {
+            copy {
+                from "${projectDir}/../../Content"
+                into "${projectDir}/build/assets"
+                exclude "**/*.gz"
+            }
+            copy {
+                from "${projectDir}/build/runtime/axslc"
+                into "${projectDir}/build/assets/axslc"
+            }
         }
     }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation project(':libcocos2dx')
-
-    // AndroidX
-    implementation "androidx.appcompat:appcompat:1.6.1"
-    implementation "androidx.appcompat:appcompat-resources:1.6.1"
-
-    // Facebook
-    implementation 'com.facebook.android:facebook-login:16.1.3'
-
-    // Google Play Services
-    implementation 'com.google.android.gms:play-services-base:18.2.0'
-
-    // Firebase
-    implementation 'com.google.firebase:firebase-core:21.1.1'
-    implementation 'com.google.firebase:firebase-ads:22.5.0'
-    implementation 'com.google.firebase:firebase-auth:22.3.0'
-    implementation 'com.google.firebase:firebase-analytics:21.5.0'
-    implementation 'com.google.firebase:firebase-database:20.3.0'
-    implementation 'com.google.firebase:firebase-config:21.6.0'
+    implementation project(':libaxmol')
 }
 
-apply plugin: 'com.google.gms.google-services'
+project.afterEvaluate {
+    android.applicationVariants.configureEach { variant ->
+        def variantName = variant.name.capitalize()
+        def copyTask = tasks.named("copy${variantName}ContentToAssets")
+
+        // !!!IMPORTANT: This copy task must depend on the native build task.
+        // Without this dependency, the copy step may run before native libraries
+        // are built, resulting in incomplete or outdated assets being packaged
+        // into the APK. Do not remove or modify this dependency, as it ensures
+        // the correct build order: native build -> copy assets -> merge assets -> AAB/APK.
+        copyTask.configure {
+            dependsOn(tasks.named("externalNativeBuild${variantName}"))
+        }
+
+        tasks.named("merge${variantName}Assets").configure {
+            dependsOn(copyTask)
+        }
+    }
+}

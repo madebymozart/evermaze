@@ -1,0 +1,7 @@
+Content/**/*.flac filter=lfs diff=lfs merge=lfs -text
+Content/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+Content/**/*.wav filter=lfs diff=lfs merge=lfs -text
+Content/**/*.psd filter=lfs diff=lfs merge=lfs -text
+Content/**/*.kra filter=lfs diff=lfs merge=lfs -text
+Content/**/*.aseprite filter=lfs diff=lfs merge=lfs -text
+ArtSource/** filter=lfs diff=lfs merge=lfs -text

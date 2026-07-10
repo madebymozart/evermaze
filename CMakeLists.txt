@@ -1,8 +1,8 @@
-#/****************************************************************************
+# /****************************************************************************
 # Copyright (c) 2013-2014 cocos2d-x.org
-# Copyright (c) 2015-2017 Chukong Technologies Inc.
+# Copyright (c) 2019-present Axmol Engine contributors (see AUTHORS.md).
 #
-# http://www.cocos2d-x.org
+# https://axmol.dev/
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -23,122 +23,133 @@
 # THE SOFTWARE.
 # ****************************************************************************/
 
-cmake_minimum_required(VERSION 3.1)
+cmake_minimum_required(VERSION 3.22...4.1)
 
-set(APP_NAME TemplateCpp)
+set(APP_NAME Evermaze)
 
 project(${APP_NAME})
 
-set(COCOS2DX_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cocos2d)
-set(CMAKE_MODULE_PATH ${COCOS2DX_ROOT_PATH}/cmake/Modules/)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-include(CocosBuildSet)
-if(NOT USE_COCOS_PREBUILT)
-    add_subdirectory(${COCOS2DX_ROOT_PATH}/cocos ${ENGINE_BINARY_PATH}/cocos/core)
+if(XCODE)
+  set(CMAKE_XCODE_GENERATE_TOP_LEVEL_PROJECT_ONLY TRUE)
 endif()
 
-# record sources, headers, resources...
-set(GAME_SOURCE)
-set(GAME_HEADER)
+set(_is_axmol_embed FALSE)
+set(_AX_USE_PREBUILT FALSE)
 
-set(GAME_RES_FOLDER
-    "${CMAKE_CURRENT_SOURCE_DIR}/Resources"
-    )
-if(APPLE OR WINDOWS)
-    cocos_mark_multi_resources(common_res_files RES_TO "Resources" FOLDERS ${GAME_RES_FOLDER})
-endif()
-
-include_directories(
-        Classes
-        ${COCOS2DX_ROOT_PATH}/cocos/audio/include/
+set(CMAKE_MODULE_PATH
+  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules
 )
-# add cross-platforms source files and header files 
-list(APPEND GAME_SOURCE
-     Classes/AppDelegate.cpp
-     Classes/HelloWorldScene.cpp
-     )
-list(APPEND GAME_HEADER
-     Classes/AppDelegate.h
-     Classes/HelloWorldScene.h
-     )
 
-if(ANDROID)
-    # change APP_NAME to the share library name for Android, it's value depend on AndroidManifest.xml
-    set(APP_NAME MyGame)
-    list(APPEND GAME_SOURCE
-         proj.android/app/jni/hellocpp/main.cpp
-         )
-elseif(LINUX)
-    list(APPEND GAME_SOURCE
-         proj.linux/main.cpp
-         )
-elseif(WINDOWS)
-    list(APPEND GAME_HEADER
-         proj.win32/main.h
-         proj.win32/resource.h
-         )
-    list(APPEND GAME_SOURCE
-         proj.win32/main.cpp
-         proj.win32/game.rc
-         ${common_res_files}
-         )
-elseif(APPLE)
-    if(IOS)
-        list(APPEND GAME_HEADER
-             proj.ios_mac/ios/AppController.h
-             proj.ios_mac/ios/RootViewController.h
-             )
-        set(APP_UI_RES
-            proj.ios_mac/ios/LaunchScreen.storyboard
-            proj.ios_mac/ios/LaunchScreenBackground.png
-            proj.ios_mac/ios/Images.xcassets
-            )
-        list(APPEND GAME_SOURCE
-             proj.ios_mac/ios/main.m
-             proj.ios_mac/ios/AppController.mm
-             proj.ios_mac/ios/RootViewController.mm
-             proj.ios_mac/ios/Prefix.pch
-             ${APP_UI_RES}
-             )
-    elseif(MACOSX)
-        set(APP_UI_RES
-            proj.ios_mac/mac/Icon.icns
-            proj.ios_mac/mac/Info.plist
-            )
-        list(APPEND GAME_SOURCE
-             proj.ios_mac/mac/main.cpp
-             proj.ios_mac/mac/Prefix.pch
-             ${APP_UI_RES}
-             )
-    endif()
-    list(APPEND GAME_SOURCE ${common_res_files})
+# NOTE: The order of the cmake module "include(AXGame...)" statements matters
+include(AXGameEngineOptions)
+include(AXGameEngineSetup)
+
+# Axmol enables Objective-C weak references through an Xcode-only build
+# setting. Mirror that setting for the local Makefile-based macOS harness.
+if(APPLE AND NOT XCODE)
+  target_compile_options(
+    ${_AX_CORE_LIB}
+    PRIVATE
+      "$<$<COMPILE_LANGUAGE:OBJC>:-fobjc-weak>"
+      "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-weak>"
+  )
 endif()
+
+# The common cross-platforms source files and header files
+file(GLOB_RECURSE GAME_HEADER
+  Source/*.h Source/*.hpp
+)
+
+file(GLOB_RECURSE GAME_SOURCE
+  Source/*.cpp Source/*.c
+)
+
+if(IOS)
+  file(GLOB_RECURSE GAME_PLATFORM_SOURCE
+    Source/*.mm
+  )
+  list(APPEND GAME_SOURCE ${GAME_PLATFORM_SOURCE})
+endif()
+
+set(GAME_INC_DIRS
+  "${CMAKE_CURRENT_SOURCE_DIR}/Source"
+)
+
+set(content_folder
+  "${CMAKE_CURRENT_SOURCE_DIR}/Content"
+)
+
+file(GLOB_RECURSE common_content_files CONFIGURE_DEPENDS FOLLOW_SYMLINKS
+  "${content_folder}/*"
+)
+if(APPLE)
+  ax_mark_resources(
+    FILES ${common_content_files}
+    BASEDIR ${content_folder}
+    RESOURCEBASE "Resources"
+  )
+elseif(WINDOWS)
+  ax_mark_resources(
+    FILES ${common_content_files}
+    BASEDIR ${content_folder}
+    RESOURCEBASE "Content"
+  )
+endif()
+
+include(AXGameSourceSetup)
 
 # mark app complie info and libs info
-set(APP_SRC
-    ${GAME_SOURCE}
-    ${GAME_HEADER}
-    )
-cocos_build_app(${APP_NAME}
-                APP_SRC "${APP_SRC}"
-                DEPEND_COMMON_LIBS "cocos2d"
-                DEPEND_ANDROID_LIBS "cocos2d_android"
-                )
+set(APP_SOURCES
+  ${GAME_HEADER}
+  ${GAME_SOURCE}
+)
 
-if(APPLE)
-    set_target_properties(${APP_NAME} PROPERTIES RESOURCE "${APP_UI_RES}")
-    if(MACOSX)
-        set_target_properties(${APP_NAME} PROPERTIES
-                              MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/proj.ios_mac/mac/Info.plist"
-                              )
-    elseif(IOS)
-        cocos_pak_xcode(${APP_NAME} INFO_PLIST "iOSBundleInfo.plist.in")
-        set_xcode_property(${APP_NAME} ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon")
-    endif()
-elseif(WINDOWS)
-    cocos_copy_target_dll(${APP_NAME} COPY_TO ${APP_BIN_DIR})
+if(LINUX OR MACOSX OR WINDOWS)
+  option(_AX_TESTS "Enable doctest" OFF)
 endif()
 
-if(LINUX OR WINDOWS)
-    cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR} FOLDERS ${GAME_RES_FOLDER})
+if(_AX_TESTS)
+  set(TEST_TARGET_NAME "${APP_NAME}_test")
+
+  file(GLOB_RECURSE TEST_HEADER CONFIGURE_DEPENDS
+    Tests/*.h Tests/*.hpp
+  )
+  list(APPEND TEST_HEADER ${GAME_HEADER})
+
+  file(GLOB_RECURSE TEST_SOURCE CONFIGURE_DEPENDS
+    Tests/*.cpp Tests/*.c
+  )
+  list(APPEND TEST_SOURCE ${GAME_SOURCE})
+
+  set(TEST_TARGET_SOURCES
+    ${APP_SOURCES}
+    ${TEST_HEADER}
+    ${TEST_SOURCE}
+  )
+
+ set(TEST_INC_DIRS
+   "${CMAKE_CURRENT_SOURCE_DIR}/Tests"
+   "${CMAKE_CURRENT_SOURCE_DIR}/Source"
+ )
 endif()
+
+include(AXGameTargetSetup)
+
+# mark app resources, resource will be copy auto after mark
+ax_setup_app_config(${APP_NAME})
+
+if(_AX_TESTS)
+  ax_setup_app_config(${TEST_TARGET_NAME} CONSOLE)
+endif()
+
+# Add any libraries you need to link to the project after this point
+
+# Default Platform-specific setup
+include(AXGamePlatformSetup)
+
+# Make sure the AXGameFinalSetup is included at the end of this file
+include(AXGameFinalSetup)
